@@ -22,6 +22,12 @@
   --rule-thick: 4px solid var(--ink);
   --rule-hair: 1px solid var(--ink);
 
+  /* Default for interface motion: smooth deceleration, no overshoot. */
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  /* The two overshoots below are literal physics of the objects depicted, and
+     are used only on those: a wood block struck onto paper rebounds, and a page
+     pegged to a string swings past centre before it settles. Interface chrome
+     (hovers, presses) uses --ease-out. */
   --ease-stamp: cubic-bezier(0.2, 1.6, 0.35, 1);
   --ease-swing: cubic-bezier(0.34, 1.3, 0.5, 1);
 }

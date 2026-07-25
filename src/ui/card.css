@@ -15,7 +15,7 @@
   grid-template-rows: 70px auto 1fr;
   user-select: none;
   transition:
-    transform 180ms var(--ease-swing),
+    transform 180ms var(--ease-out),
     box-shadow 180ms ease;
 }
 
@@ -184,7 +184,9 @@
 .card--selected {
   transform: translateY(-34px) scale(1.06) rotate(0deg) !important;
   z-index: 21;
-  box-shadow: 0 0 0 3px var(--indigo), 8px 10px 0 rgba(23, 18, 14, 0.28);
+  box-shadow:
+    0 0 0 3px var(--indigo),
+    8px 10px 0 rgba(23, 18, 14, 0.28);
 }
 
 .card--unaffordable {
@@ -206,7 +208,7 @@
   display: grid;
   grid-template-rows: 1fr auto;
   transition:
-    transform 160ms var(--ease-swing),
+    transform 160ms var(--ease-out),
     box-shadow 160ms ease;
   animation: minion-stamp 260ms var(--ease-stamp);
 }
@@ -355,7 +357,9 @@
 
 .minion--ready {
   cursor: pointer;
-  box-shadow: 0 0 0 2px var(--mata), 3px 4px 0 rgba(23, 18, 14, 0.25);
+  box-shadow:
+    0 0 0 2px var(--mata),
+    3px 4px 0 rgba(23, 18, 14, 0.25);
 }
 
 .minion--ready:hover {

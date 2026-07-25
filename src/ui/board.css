@@ -272,7 +272,7 @@
   font-size: 10px;
   text-transform: uppercase;
   letter-spacing: 0.06em;
-  transition: transform 140ms var(--ease-stamp);
+  transition: transform 140ms var(--ease-out);
 }
 
 .hero__power:enabled:hover {
@@ -354,7 +354,7 @@
   box-shadow: 5px 5px 0 var(--ink);
   transform: rotate(-1.5deg);
   transition:
-    transform 140ms var(--ease-stamp),
+    transform 140ms var(--ease-out),
     box-shadow 140ms ease;
 }
 
@@ -541,4 +541,3 @@
     opacity: 0;
   }
 }
-

@@ -89,7 +89,7 @@
   text-align: left;
   font-family: var(--f-body);
   transition:
-    transform 150ms var(--ease-stamp),
+    transform 150ms var(--ease-out),
     box-shadow 150ms ease;
 }
 
@@ -194,8 +194,20 @@
   position: absolute;
   inset: -6px;
   background:
-    linear-gradient(to bottom right, transparent 47%, var(--cochineal) 47%, var(--cochineal) 53%, transparent 53%),
-    linear-gradient(to bottom left, transparent 47%, var(--cochineal) 47%, var(--cochineal) 53%, transparent 53%);
+    linear-gradient(
+      to bottom right,
+      transparent 47%,
+      var(--cochineal) 47%,
+      var(--cochineal) 53%,
+      transparent 53%
+    ),
+    linear-gradient(
+      to bottom left,
+      transparent 47%,
+      var(--cochineal) 47%,
+      var(--cochineal) 53%,
+      transparent 53%
+    );
   opacity: 0.9;
   pointer-events: none;
 }
@@ -216,7 +228,7 @@
   border: var(--rule-thick);
   box-shadow: 6px 6px 0 var(--cochineal);
   transition:
-    transform 140ms var(--ease-stamp),
+    transform 140ms var(--ease-out),
     box-shadow 140ms ease;
 }
 
