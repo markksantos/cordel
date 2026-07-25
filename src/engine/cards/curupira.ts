@@ -165,7 +165,7 @@ export const CURUPIRA_CARDS: CardDef[] = [
     text: '[Guarda] [Assombro] Invoque uma Muda 1/1.',
     sigil: 10,
     attack: 2,
-    health: 6,
+    health: 5,
     keywords: ['guarda'],
     assombro: (state, ctx) => {
       summon(state, ctx.owner, 'tok_muda')
@@ -234,7 +234,7 @@ export const CURUPIRA_CARDS: CardDef[] = [
     rarity: 'common',
     text: '[Guarda]',
     sigil: 14,
-    attack: 5,
+    attack: 4,
     health: 5,
     keywords: ['guarda'],
   },

@@ -1,0 +1,122 @@
+/* CORDEL — the whole interface is a chapbook printed on cheap paper.
+   Palette, type and texture all come from relief printing: heavy black ink,
+   dye accents that sit slightly off-register, and visible paper grain. */
+
+:root {
+  --paper: #f2e8d5;
+  --paper-shade: #e3d5b8;
+  --paper-deep: #cfbc99;
+  --ink: #17120e;
+  --ink-soft: #4a3f34;
+  --cochineal: #c4342b;
+  --mata: #1f7a4c;
+  --ochre: #e2a733;
+  --indigo: #2a3d8f;
+
+  --f-display: 'Alfa Slab One', Georgia, serif;
+  --f-body: 'Cardo', Georgia, serif;
+  --f-util: 'Oswald', 'Arial Narrow', sans-serif;
+
+  /* Relief printing has one weight of line: thick. */
+  --rule: 2px solid var(--ink);
+  --rule-thick: 4px solid var(--ink);
+  --rule-hair: 1px solid var(--ink);
+
+  --ease-stamp: cubic-bezier(0.2, 1.6, 0.35, 1);
+  --ease-swing: cubic-bezier(0.34, 1.3, 0.5, 1);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+  margin: 0;
+}
+
+body {
+  background-color: var(--paper);
+  color: var(--ink);
+  font-family: var(--f-body);
+  overflow: hidden;
+  /* Paper grain: coarse fractal noise, the way newsprint takes ink unevenly. */
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='4' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='220' height='220' filter='url(%23g)' opacity='0.24'/%3E%3C/svg%3E");
+}
+
+button {
+  font-family: var(--f-util);
+  color: inherit;
+  cursor: pointer;
+}
+
+button:disabled {
+  cursor: default;
+}
+
+:focus-visible {
+  outline: 3px solid var(--indigo);
+  outline-offset: 2px;
+}
+
+/* --- reusable print devices ------------------------------------------------ */
+
+/* A block of ink with a hard edge and a second impression behind it. */
+.stamp {
+  font-family: var(--f-util);
+  font-weight: 700;
+  background: var(--ink);
+  color: var(--paper);
+  display: grid;
+  place-items: center;
+  line-height: 1;
+}
+
+.keyline {
+  border: var(--rule);
+  box-shadow: 3px 3px 0 var(--ink);
+}
+
+/* Ornamental corner cuts, the printer's block decoration. */
+.corners::before,
+.corners::after {
+  content: '';
+  position: absolute;
+  width: 9px;
+  height: 9px;
+  background: var(--ink);
+  clip-path: polygon(0 0, 100% 0, 0 100%);
+  pointer-events: none;
+}
+
+.corners::before {
+  top: 3px;
+  left: 3px;
+}
+
+.corners::after {
+  bottom: 3px;
+  right: 3px;
+  transform: rotate(180deg);
+}
+
+.eyebrow {
+  font-family: var(--f-util);
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.18em;
+  font-size: 10px;
+  color: var(--ink-soft);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+}

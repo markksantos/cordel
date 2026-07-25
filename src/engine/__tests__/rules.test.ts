@@ -151,12 +151,12 @@ describe('attacking', () => {
 
   it('allows two attacks with Redemoinho and no more', () => {
     const state = testGame()
-    const windy = put(state, 0, 'boi_cinza_quente') // 3/3 Redemoinho
+    const windy = put(state, 0, 'boi_cinza_quente') // 4/3 Redemoinho
     attack(state, windy, { kind: 'hero', player: 1 })
     expect(canAttack(state, windy)).toBe(true)
     attack(state, windy, { kind: 'hero', player: 1 })
     expect(canAttack(state, windy)).toBe(false)
-    expect(heroHealth(state, 1)).toBe(24)
+    expect(heroHealth(state, 1)).toBe(22) // 4 twice
   })
 
   it('stops a frozen minion attacking', () => {

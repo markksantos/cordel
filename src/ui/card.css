@@ -1,0 +1,403 @@
+/* Cards are printed blocks: thick keyline, name in a solid ink banner, stats
+   stamped into the corners. The dye layer is deliberately off-register. */
+
+.card {
+  --tone: var(--indigo);
+  --misprint-x: 1.5px;
+  --misprint-y: -1px;
+  position: relative;
+  width: 132px;
+  height: 200px;
+  flex: 0 0 auto;
+  background: var(--paper);
+  border: var(--rule-thick);
+  display: grid;
+  grid-template-rows: 70px auto 1fr;
+  user-select: none;
+  transition:
+    transform 180ms var(--ease-swing),
+    box-shadow 180ms ease;
+}
+
+/* The colour impression, shifted off the ink like a cheap two-pass print. */
+.card__art::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: var(--tone);
+  mix-blend-mode: multiply;
+  opacity: 0.42;
+  transform: translate(var(--misprint-x), var(--misprint-y));
+  pointer-events: none;
+}
+
+.card__art {
+  position: relative;
+  overflow: hidden;
+  border-bottom: var(--rule);
+  background: var(--paper);
+  display: grid;
+  place-items: center;
+}
+
+.card__art img,
+.card__art .sigil {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.card__art .sigil {
+  padding: 4px;
+}
+
+.card__cost {
+  position: absolute;
+  top: -10px;
+  left: -10px;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  font-size: 18px;
+  border: 2px solid var(--paper);
+  z-index: 3;
+}
+
+.card__banner {
+  background: var(--ink);
+  color: var(--paper);
+  font-family: var(--f-display);
+  font-size: 11px;
+  line-height: 1.25;
+  text-align: center;
+  padding: 5px 4px 4px;
+  letter-spacing: 0.01em;
+  /* Long folklore names need to fit without shrinking to nothing. */
+  overflow-wrap: break-word;
+  hyphens: auto;
+}
+
+.card__text {
+  font-size: 11px;
+  line-height: 1.28;
+  text-align: center;
+  padding: 5px 6px 16px;
+  color: var(--ink);
+  overflow: hidden;
+}
+
+.card__text .kw {
+  font-family: var(--f-util);
+  font-weight: 700;
+  font-size: 10px;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--tone);
+  white-space: nowrap;
+}
+
+.card__type {
+  position: absolute;
+  bottom: 5px;
+  left: 0;
+  right: 0;
+  text-align: center;
+  font-family: var(--f-util);
+  font-size: 8.5px;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+}
+
+.card__atk,
+.card__hp {
+  position: absolute;
+  bottom: -9px;
+  width: 28px;
+  height: 28px;
+  font-size: 16px;
+  border: 2px solid var(--paper);
+  z-index: 3;
+}
+
+.card__atk {
+  left: -8px;
+}
+
+.card__hp {
+  right: -8px;
+  background: var(--cochineal);
+}
+
+.card[data-rarity='legendary'] {
+  border-color: var(--ink);
+  box-shadow:
+    0 0 0 3px var(--ochre),
+    4px 4px 0 rgba(23, 18, 14, 0.35);
+}
+
+.card[data-rarity='legendary'] .card__banner {
+  background: linear-gradient(var(--ink), var(--ink)) padding-box;
+  border-bottom: 2px solid var(--ochre);
+}
+
+.card[data-rarity='epic'] .card__banner {
+  border-bottom: 2px solid var(--indigo);
+}
+
+.card[data-faction='curupira'] {
+  --tone: var(--mata);
+}
+
+.card[data-faction='boitata'] {
+  --tone: var(--cochineal);
+}
+
+/* --- hand behaviour -------------------------------------------------------- */
+
+.card--hand {
+  cursor: default;
+  transform-origin: bottom center;
+}
+
+.card--playable {
+  cursor: pointer;
+}
+
+.card--playable::before {
+  content: '';
+  position: absolute;
+  inset: -7px;
+  border: 2px dashed var(--mata);
+  opacity: 0.75;
+  pointer-events: none;
+}
+
+.card--hand:hover,
+.card--hand:focus-visible {
+  transform: translateY(-26px) scale(1.06) rotate(0deg) !important;
+  z-index: 20;
+  box-shadow: 8px 10px 0 rgba(23, 18, 14, 0.28);
+}
+
+.card--selected {
+  transform: translateY(-34px) scale(1.06) rotate(0deg) !important;
+  z-index: 21;
+  box-shadow: 0 0 0 3px var(--indigo), 8px 10px 0 rgba(23, 18, 14, 0.28);
+}
+
+.card--unaffordable {
+  filter: grayscale(0.55) contrast(0.9);
+  opacity: 0.72;
+}
+
+/* --- minions on the board -------------------------------------------------- */
+
+.minion {
+  --tone: var(--indigo);
+  --misprint-x: 1.2px;
+  --misprint-y: -0.8px;
+  position: relative;
+  width: 104px;
+  height: 126px;
+  background: var(--paper);
+  border: var(--rule-thick);
+  display: grid;
+  grid-template-rows: 1fr auto;
+  transition:
+    transform 160ms var(--ease-swing),
+    box-shadow 160ms ease;
+  animation: minion-stamp 260ms var(--ease-stamp);
+}
+
+.minion[data-faction='curupira'] {
+  --tone: var(--mata);
+}
+
+.minion[data-faction='boitata'] {
+  --tone: var(--cochineal);
+}
+
+.minion[data-rarity='legendary'] {
+  box-shadow: 0 0 0 3px var(--ochre);
+}
+
+.minion__art {
+  position: relative;
+  overflow: hidden;
+  background: var(--paper-shade);
+  display: grid;
+  place-items: center;
+}
+
+.minion__art::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: var(--tone);
+  mix-blend-mode: multiply;
+  opacity: 0.3;
+  transform: translate(var(--misprint-x), var(--misprint-y));
+}
+
+.minion__art img,
+.minion__art .sigil {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* Folklore names are long. Two tight lines, inset clear of the corner stamps. */
+.minion__name {
+  background: var(--ink);
+  color: var(--paper);
+  font-family: var(--f-util);
+  font-weight: 500;
+  font-size: 8px;
+  line-height: 1.15;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  text-align: center;
+  padding: 3px 17px;
+  height: 22px;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.minion__atk,
+.minion__hp {
+  position: absolute;
+  bottom: -8px;
+  width: 26px;
+  height: 26px;
+  font-size: 15px;
+  border: 2px solid var(--paper);
+  z-index: 3;
+}
+
+.minion__atk {
+  left: -7px;
+}
+
+.minion__hp {
+  right: -7px;
+  background: var(--cochineal);
+}
+
+.minion__hp[data-hurt='true'] {
+  background: var(--cochineal);
+  box-shadow: 0 0 0 2px var(--ochre);
+}
+
+.minion__badges {
+  position: absolute;
+  top: -8px;
+  right: -7px;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  z-index: 3;
+}
+
+.badge {
+  width: 20px;
+  height: 20px;
+  font-size: 10px;
+  font-family: var(--f-util);
+  font-weight: 700;
+  border: 2px solid var(--paper);
+  background: var(--ink);
+  color: var(--paper);
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+}
+
+.badge[data-kind='benzido'] {
+  background: var(--ochre);
+  color: var(--ink);
+}
+
+.badge[data-kind='guarda'] {
+  background: var(--mata);
+}
+
+.badge[data-kind='redemoinho'] {
+  background: var(--indigo);
+}
+
+/* Guarda plants a heavy bracket under the minion — it is standing in the way. */
+.minion--guarda::after {
+  content: '';
+  position: absolute;
+  left: 50%;
+  bottom: -20px;
+  transform: translateX(-50%);
+  width: 74px;
+  height: 10px;
+  background: var(--mata);
+  clip-path: polygon(0 0, 100% 0, 88% 100%, 12% 100%);
+  border: 2px solid var(--ink);
+  border-top: none;
+}
+
+.minion--frozen {
+  filter: saturate(0.35) brightness(1.06);
+  box-shadow: inset 0 0 0 3px var(--indigo);
+}
+
+.minion--camuflado {
+  opacity: 0.7;
+  border-style: dashed;
+}
+
+.minion--ready {
+  cursor: pointer;
+  box-shadow: 0 0 0 2px var(--mata), 3px 4px 0 rgba(23, 18, 14, 0.25);
+}
+
+.minion--ready:hover {
+  transform: translateY(-8px);
+}
+
+.minion--attacking {
+  cursor: pointer;
+  box-shadow: 0 0 0 3px var(--indigo);
+  transform: translateY(-10px);
+}
+
+.minion--targetable {
+  cursor: crosshair;
+  animation: target-pulse 900ms ease-in-out infinite;
+}
+
+.minion--spent {
+  filter: grayscale(0.4);
+}
+
+@keyframes minion-stamp {
+  0% {
+    transform: scale(1.35) rotate(-3deg);
+    opacity: 0;
+  }
+  60% {
+    opacity: 1;
+  }
+  100% {
+    transform: scale(1) rotate(0deg);
+    opacity: 1;
+  }
+}
+
+@keyframes target-pulse {
+  0%,
+  100% {
+    box-shadow: 0 0 0 2px var(--cochineal);
+  }
+  50% {
+    box-shadow: 0 0 0 6px rgba(196, 52, 43, 0.45);
+  }
+}

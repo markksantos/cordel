@@ -79,7 +79,7 @@ export const BOITATA_CARDS: CardDef[] = [
     text: '[Assombro] Cause 2 de dano a um inimigo aleatório.',
     flavor: 'A luz que dança no campo não quer ser seguida.',
     sigil: 35,
-    attack: 1,
+    attack: 2,
     health: 1,
     assombro: (state, ctx) => {
       dealDamage(state, randomEnemyTarget(state, ctx.owner), 2)
@@ -140,7 +140,7 @@ export const BOITATA_CARDS: CardDef[] = [
     text: '[Grito] Cause 1 de dano a um inimigo.',
     sigil: 39,
     attack: 3,
-    health: 2,
+    health: 3,
     target: 'enemy',
     targetOptional: true,
     grito: (state, ctx) => {
@@ -213,7 +213,7 @@ export const BOITATA_CARDS: CardDef[] = [
     rarity: 'rare',
     text: '[Redemoinho]',
     sigil: 44,
-    attack: 3,
+    attack: 4,
     health: 3,
     keywords: ['redemoinho'],
   },
@@ -272,7 +272,7 @@ export const BOITATA_CARDS: CardDef[] = [
     text: '[Grito] Cause 2 de dano ao herói inimigo.',
     sigil: 48,
     attack: 6,
-    health: 5,
+    health: 6,
     grito: (state, ctx) => {
       dealDamage(state, { kind: 'hero', player: other(ctx.owner) }, 2)
     },
