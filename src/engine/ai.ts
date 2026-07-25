@@ -79,7 +79,8 @@ export function legalActions(state: GameState, me: PlayerIdx): AiAction[] {
     if (kind === 'none') {
       actions.push({ t: 'power' })
     } else {
-      for (const target of legalTargets(state, me, kind)) actions.push({ t: 'power', target })
+      for (const target of legalTargets(state, me, kind))
+        actions.push({ t: 'power', target })
     }
   }
 

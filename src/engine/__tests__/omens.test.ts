@@ -120,8 +120,20 @@ describe('Agouros', () => {
     const minion = giveCard(state, 0, 'neu_capelobo') // 3
     const spell = giveCard(state, 0, 'cur_roda_de_capoeira') // 3
     const hand = state.players[0].hand
-    expect(cardCost(state, 0, hand.find((c) => c.uid === minion)!)).toBe(4)
-    expect(cardCost(state, 0, hand.find((c) => c.uid === spell)!)).toBe(3)
+    expect(
+      cardCost(
+        state,
+        0,
+        hand.find((c) => c.uid === minion)!,
+      ),
+    ).toBe(4)
+    expect(
+      cardCost(
+        state,
+        0,
+        hand.find((c) => c.uid === spell)!,
+      ),
+    ).toBe(3)
   })
 
   it('reshuffles the discard once the Omen deck runs out', () => {

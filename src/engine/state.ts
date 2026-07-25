@@ -63,7 +63,10 @@ export function createGame(opts: NewGameOptions): GameState {
 
   state.players[0] = makePlayer(state, 0, opts.players[0].name, opts.players[0].heroId)
   state.players[1] = makePlayer(state, 1, opts.players[1].name, opts.players[1].heroId)
-  state.omenDeck = shuffle(state, OMENS.map((o) => o.id))
+  state.omenDeck = shuffle(
+    state,
+    OMENS.map((o) => o.id),
+  )
 
   // Opening hands: first player 3, second player 4 plus O Vintém.
   for (const player of state.players) {
@@ -86,7 +89,9 @@ export function finishMulligan(
   const p = state.players[player]
   if (p.mulliganDone) return
 
-  const replacing = p.hand.filter((c) => replaceUids.includes(c.uid) && c.defId !== 'tok_vintem')
+  const replacing = p.hand.filter(
+    (c) => replaceUids.includes(c.uid) && c.defId !== 'tok_vintem',
+  )
   if (replacing.length > 0) {
     p.hand = p.hand.filter((c) => !replacing.some((r) => r.uid === c.uid))
     for (const card of replacing) p.deck.push(card)

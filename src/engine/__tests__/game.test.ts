@@ -101,7 +101,11 @@ describe('opening', () => {
         { name: 'B', heroId: 'boitata' },
       ],
     })
-    finishMulligan(state, 1, state.players[1].hand.map((c) => c.uid))
+    finishMulligan(
+      state,
+      1,
+      state.players[1].hand.map((c) => c.uid),
+    )
     expect(state.players[1].hand.some((c) => c.defId === 'tok_vintem')).toBe(true)
   })
 })
@@ -156,7 +160,8 @@ describe('AI', () => {
   it('produces games that are decided by damage, not stalling out', () => {
     const state = playFullGame(5)
     const loser = state.winner === 0 ? 1 : 0
-    if (state.winner !== 'draw') expect(state.players[loser].hero.health).toBeLessThanOrEqual(0)
+    if (state.winner !== 'draw')
+      expect(state.players[loser].hero.health).toBeLessThanOrEqual(0)
   })
 
   it('is deterministic for a given seed', () => {

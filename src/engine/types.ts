@@ -26,8 +26,7 @@ export type TargetKind =
   | 'friendly' // friendly minion or friendly hero
 
 export type TargetRef =
-  | { kind: 'hero'; player: PlayerIdx }
-  | { kind: 'minion'; uid: number }
+  { kind: 'hero'; player: PlayerIdx } | { kind: 'minion'; uid: number }
 
 export interface EffectCtx {
   owner: PlayerIdx

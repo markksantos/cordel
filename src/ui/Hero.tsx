@@ -1,12 +1,19 @@
+import { ART } from './artManifest'
 import { Sigil } from './Sigil'
 import { HEROES } from '../engine/heroes'
 import { HERO_POWER_COST } from '../engine/rules'
 import type { PlayerIdx, PlayerState } from '../engine/types'
 
-// Distinct layouts and dye colours so the two heroes never read as the same mark.
+// Distinct layouts and dye colours so the two heroes never read as the same
+// mark while they are still standing in for the portraits.
 const HERO_MARK: Record<string, { seed: number; tone: string }> = {
   curupira: { seed: 201, tone: 'var(--mata)' },
   boitata: { seed: 202, tone: 'var(--cochineal)' },
+}
+
+export function HeroPortrait({ heroId }: { heroId: string }) {
+  if (ART.has(`hero_${heroId}`)) return <img src={`/art/hero_${heroId}.jpg`} alt="" />
+  return <Sigil seed={HERO_MARK[heroId].seed} tone={HERO_MARK[heroId].tone} />
 }
 
 export function HeroPanel({
@@ -38,7 +45,7 @@ export function HeroPanel({
           role={targetable ? 'button' : undefined}
           aria-label={`${hero.name}, ${player.hero.health} de vida`}
         >
-          <Sigil seed={HERO_MARK[hero.id].seed} tone={HERO_MARK[hero.id].tone} />
+          <HeroPortrait heroId={hero.id} />
         </div>
         <span className="hero__hp stamp">{player.hero.health}</span>
       </div>

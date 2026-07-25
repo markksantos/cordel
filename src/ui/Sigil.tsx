@@ -58,7 +58,10 @@ export function Sigil({ seed, tone }: { seed: number; tone: string }) {
               <path key={i} d={d} />
             ))}
           </g>
-          <polygon points={blob(rand, 5 + Math.floor(rand() * 4), 12, 9)} fill="var(--ink)" />
+          <polygon
+            points={blob(rand, 5 + Math.floor(rand() * 4), 12, 9)}
+            fill="var(--ink)"
+          />
         </>
       )}
 
@@ -67,8 +70,16 @@ export function Sigil({ seed, tone }: { seed: number; tone: string }) {
         <>
           <rect x="0" y="62" width="100" height="6" fill="var(--ink)" />
           <rect x="0" y="72" width="100" height="2.5" fill={tone} />
-          <polygon points={blob(rand, 6 + Math.floor(rand() * 3), 22, 11)} fill="var(--ink)" />
-          <circle cx={22 + rand() * 12} cy={22 + rand() * 8} r={5 + rand() * 4} fill={tone} />
+          <polygon
+            points={blob(rand, 6 + Math.floor(rand() * 3), 22, 11)}
+            fill="var(--ink)"
+          />
+          <circle
+            cx={22 + rand() * 12}
+            cy={22 + rand() * 8}
+            r={5 + rand() * 4}
+            fill={tone}
+          />
         </>
       )}
 
@@ -95,7 +106,10 @@ export function Sigil({ seed, tone }: { seed: number; tone: string }) {
               <path key={i} d={d} />
             ))}
           </g>
-          <polygon points={blob(rand, 4 + Math.floor(rand() * 4), 15, 7)} fill="var(--ink)" />
+          <polygon
+            points={blob(rand, 4 + Math.floor(rand() * 4), 15, 7)}
+            fill="var(--ink)"
+          />
         </>
       )}
 

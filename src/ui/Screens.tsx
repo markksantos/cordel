@@ -1,4 +1,5 @@
 import { Card } from './Card'
+import { HeroPortrait } from './Hero'
 import { Sigil } from './Sigil'
 import { HEROES } from '../engine/heroes'
 import { getDef } from '../engine/registry'
@@ -42,12 +43,14 @@ export function TitleScreen({ onStart }: { onStart: (hero: HeroId) => void }) {
         <p className="sextilha">{SEXTILHA}</p>
         <div className="picker">
           {(Object.keys(HEROES) as HeroId[]).map((id) => (
-            <button type="button" className="pick corners" key={id} onClick={() => onStart(id)}>
+            <button
+              type="button"
+              className="pick corners"
+              key={id}
+              onClick={() => onStart(id)}
+            >
               <span className="pick__medal">
-                <Sigil
-                  seed={id === 'curupira' ? 201 : 202}
-                  tone={id === 'curupira' ? 'var(--mata)' : 'var(--cochineal)'}
-                />
+                <HeroPortrait heroId={id} />
               </span>
               <span>
                 <span className="pick__name">{HEROES[id].name}</span>

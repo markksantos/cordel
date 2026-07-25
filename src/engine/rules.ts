@@ -168,7 +168,8 @@ export function heal(state: GameState, ref: TargetRef, amount: number): void {
     if (!minion) return
     const before = minion.health
     minion.health = Math.min(effectiveMaxHealth(minion), minion.health + total)
-    if (minion.health > before) emit(state, { t: 'heal', ref, amount: minion.health - before })
+    if (minion.health > before)
+      emit(state, { t: 'heal', ref, amount: minion.health - before })
   }
 }
 
@@ -237,7 +238,10 @@ export function checkGameOver(state: GameState): void {
   if (!dead0 && !dead1) return
   state.phase = 'over'
   state.winner = dead0 && dead1 ? 'draw' : dead0 ? 1 : 0
-  note(state, state.winner === 'draw' ? 'Empate.' : `${state.players[state.winner].name} venceu.`)
+  note(
+    state,
+    state.winner === 'draw' ? 'Empate.' : `${state.players[state.winner].name} venceu.`,
+  )
 }
 
 // --- board manipulation -----------------------------------------------------
@@ -274,7 +278,10 @@ export function summon(
   const player = state.players[owner]
   if (player.board.length >= BOARD_LIMIT) return undefined
   const minion = makeMinion(state, getDef(defId), owner)
-  const at = index === undefined ? player.board.length : Math.max(0, Math.min(index, player.board.length))
+  const at =
+    index === undefined
+      ? player.board.length
+      : Math.max(0, Math.min(index, player.board.length))
   player.board.splice(at, 0, minion)
   emit(state, { t: 'summon', uid: minion.uid, owner, defId })
   recomputeAuras(state)
@@ -399,8 +406,13 @@ export function legalTargets(
   const foe = other(caster)
   const out: TargetRef[] = []
 
-  const wantsFriendlyMinions = kind === 'any' || kind === 'anyMinion' || kind === 'friendly' || kind === 'friendlyMinion'
-  const wantsEnemyMinions = kind === 'any' || kind === 'anyMinion' || kind === 'enemy' || kind === 'enemyMinion'
+  const wantsFriendlyMinions =
+    kind === 'any' ||
+    kind === 'anyMinion' ||
+    kind === 'friendly' ||
+    kind === 'friendlyMinion'
+  const wantsEnemyMinions =
+    kind === 'any' || kind === 'anyMinion' || kind === 'enemy' || kind === 'enemyMinion'
   const wantsFriendlyHero = kind === 'any' || kind === 'friendly'
   const wantsEnemyHero = kind === 'any' || kind === 'enemy'
 
@@ -432,7 +444,9 @@ function isLegalTarget(
   selfUid?: number,
 ): boolean {
   return legalTargets(state, caster, kind, selfUid).some((t) =>
-    t.kind === 'hero' && ref.kind === 'hero' ? t.player === ref.player : t.kind === 'minion' && ref.kind === 'minion' && t.uid === ref.uid,
+    t.kind === 'hero' && ref.kind === 'hero'
+      ? t.player === ref.player
+      : t.kind === 'minion' && ref.kind === 'minion' && t.uid === ref.uid,
   )
 }
 
@@ -493,7 +507,11 @@ export function heroPowerTargetKind(heroId: string): TargetKind {
   return heroId === 'boitata' ? 'any' : 'none'
 }
 
-export function useHeroPower(state: GameState, player: PlayerIdx, target?: TargetRef): boolean {
+export function useHeroPower(
+  state: GameState,
+  player: PlayerIdx,
+  target?: TargetRef,
+): boolean {
   if (!canUseHeroPower(state, player)) return false
   const p = state.players[player]
   const kind = heroPowerTargetKind(p.hero.heroId)
@@ -689,4 +707,3 @@ export function splitDamage(
     }
   }
 }
-

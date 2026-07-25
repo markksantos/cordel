@@ -77,7 +77,8 @@ export function useGame() {
     for (const event of fresh) {
       if (event.t === 'damage' || event.t === 'heal') {
         const at = rectCentre(event.ref)
-        if (at) items.push({ id: fxId.current++, kind: event.t, value: event.amount, ...at })
+        if (at)
+          items.push({ id: fxId.current++, kind: event.t, value: event.amount, ...at })
       } else if (event.t === 'shield') {
         const at = rectCentre({ kind: 'minion', uid: event.uid })
         if (at) items.push({ id: fxId.current++, kind: 'shield', ...at })

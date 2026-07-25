@@ -259,12 +259,11 @@
   letter-spacing: 0.02em;
   text-transform: uppercase;
   text-align: center;
-  padding: 3px 17px;
-  height: 22px;
+  /* Inset clear of the corner stamps; two tight lines for the long names. */
+  padding: 2px 17px;
+  height: 24px;
   overflow: hidden;
-  display: flex;
-  align-items: center;
-  justify-content: center;
+  overflow-wrap: anywhere;
 }
 
 .minion__atk,

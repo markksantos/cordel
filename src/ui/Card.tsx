@@ -1,4 +1,5 @@
 import type { ReactNode } from 'react'
+import { ART } from './artManifest'
 import { Sigil } from './Sigil'
 import { effectiveAttack, effectiveMaxHealth, hasKeyword } from '../engine/rules'
 import type { CardDef, GameState, Minion } from '../engine/types'
@@ -30,8 +31,9 @@ function misprint(seed: number): { '--misprint-x': string; '--misprint-y': strin
   return { '--misprint-x': `${x}px`, '--misprint-y': `${y}px` }
 }
 
-function Art({ def }: { def: CardDef }) {
-  if (def.art) return <img src={def.art} alt="" />
+/** An illustration when the set has one, otherwise the procedural block. */
+export function Art({ def }: { def: CardDef }) {
+  if (ART.has(def.id)) return <img src={`/art/${def.id}.jpg`} alt="" loading="lazy" />
   return <Sigil seed={def.sigil ?? 0} tone={TONE_BY_FACTION[def.faction]} />
 }
 

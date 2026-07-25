@@ -21,7 +21,11 @@ function FxNode({ item, onDone }: { item: FxItem; onDone: (id: number) => void }
   }, [item, onDone])
 
   if (item.kind === 'death') {
-    return <div className="fx__splat" style={{ left: item.x, top: item.y }}><Splat /></div>
+    return (
+      <div className="fx__splat" style={{ left: item.x, top: item.y }}>
+        <Splat />
+      </div>
+    )
   }
   return (
     <div className="fx__num" data-kind={item.kind} style={{ left: item.x, top: item.y }}>

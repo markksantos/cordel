@@ -1,4 +1,4 @@
-import { useEffect } from 'react'
+import { useEffect, useRef } from 'react'
 import { Card, MinionView } from './Card'
 import { AimLine, FxLayer } from './Fx'
 import { HeroPanel, ManaTrack } from './Hero'
@@ -53,10 +53,26 @@ function HandFan({ game, state }: { game: Game; state: GameState }) {
   )
 }
 
+/** Design size of the spread. The stage scales to whatever the window gives it. */
+const BOARD_W = 1440
+const BOARD_H = 860
+
 export function Board({ game }: { game: Game }) {
   const state = game.state!
   const targets = game.selection.kind === 'none' ? [] : game.selection.targets
   const aiming = game.selection.kind !== 'none'
+  const stage = useRef<HTMLDivElement>(null)
+
+  useEffect(() => {
+    const fit = () => {
+      const scale = Math.min(window.innerWidth / BOARD_W, window.innerHeight / BOARD_H)
+      // Never blow the board up past its design size — just shrink to fit.
+      stage.current?.style.setProperty('--fit', String(Math.min(1, scale)))
+    }
+    fit()
+    window.addEventListener('resize', fit)
+    return () => window.removeEventListener('resize', fit)
+  }, [])
 
   const optionalGrito = game.selection.kind === 'card' && game.selection.optional
 
@@ -75,124 +91,131 @@ export function Board({ game }: { game: Game }) {
   const you = state.players[HUMAN]
 
   return (
-    <div
-      className="table"
-      onClick={(e) => {
-        if (e.target === e.currentTarget) game.cancelSelection()
-      }}
-    >
-      <div className="side">
-        <HeroPanel
-          player={opponent}
-          idx={AI}
-          targetable={isTargeted(targets, { kind: 'hero', player: AI })}
-          onTarget={() => game.chooseTarget({ kind: 'hero', player: AI })}
-        />
-        <ManaTrack player={opponent} />
-        <div className="backs" aria-label={`${opponent.hand.length} cartas na mão`}>
-          {opponent.hand.map((card) => (
-            <span className="back" key={card.uid}>
-              ✳
-            </span>
+    <div className="stage" ref={stage}>
+      <div
+        className="table"
+        onClick={(e) => {
+          if (e.target === e.currentTarget) game.cancelSelection()
+        }}
+      >
+        <div className="side">
+          <HeroPanel
+            player={opponent}
+            idx={AI}
+            targetable={isTargeted(targets, { kind: 'hero', player: AI })}
+            onTarget={() => game.chooseTarget({ kind: 'hero', player: AI })}
+          />
+          <ManaTrack player={opponent} />
+          <div className="backs" aria-label={`${opponent.hand.length} cartas na mão`}>
+            {opponent.hand.map((card) => (
+              <span className="back" key={card.uid}>
+                ✳
+              </span>
+            ))}
+          </div>
+          <div className="deck">
+            <strong>{opponent.deck.length}</strong>
+            baralho
+          </div>
+        </div>
+
+        <div className="row row--board row--board-foe">
+          {opponent.board.map((minion) => {
+            const ref: TargetRef = { kind: 'minion', uid: minion.uid }
+            const targetable = isTargeted(targets, ref)
+            return (
+              <MinionView
+                key={minion.uid}
+                state={state}
+                minion={minion}
+                def={getDef(minion.defId)}
+                targetable={targetable}
+                onClick={targetable ? () => game.chooseTarget(ref) : undefined}
+              />
+            )
+          })}
+        </div>
+
+        <div className="row barbante">
+          <span className="banner">
+            Turno {state.turn} · {state.active === HUMAN ? 'sua vez' : 'vez do oponente'}
+          </span>
+          <OmenPage omenId={state.activeOmen} />
+        </div>
+
+        <div className="row row--board row--board-you">
+          {you.board.map((minion) => {
+            const ref: TargetRef = { kind: 'minion', uid: minion.uid }
+            const targetable = isTargeted(targets, ref)
+            const ready = game.isPlayerTurn && canAttack(state, minion.uid)
+            const attacking =
+              game.selection.kind === 'attacker' && game.selection.uid === minion.uid
+            return (
+              <MinionView
+                key={minion.uid}
+                state={state}
+                minion={minion}
+                def={getDef(minion.defId)}
+                ready={ready && !attacking}
+                attacking={attacking}
+                targetable={targetable}
+                onClick={
+                  targetable
+                    ? () => game.chooseTarget(ref)
+                    : ready
+                      ? () => game.selectAttacker(minion.uid)
+                      : undefined
+                }
+              />
+            )
+          })}
+        </div>
+
+        <div className="side">
+          <HeroPanel
+            player={you}
+            idx={HUMAN}
+            showTitle
+            targetable={isTargeted(targets, { kind: 'hero', player: HUMAN })}
+            onTarget={() => game.chooseTarget({ kind: 'hero', player: HUMAN })}
+            onPower={game.selectHeroPower}
+            powerEnabled={game.isPlayerTurn && !you.hero.powerUsed && you.mana >= 2}
+          />
+          <ManaTrack player={you} />
+          <div className="deck">
+            <strong>{you.deck.length}</strong>
+            baralho
+          </div>
+          <button
+            type="button"
+            className="pass"
+            onClick={game.passTurn}
+            disabled={!game.isPlayerTurn}
+          >
+            {game.isPlayerTurn ? 'Passar a vez' : 'Oponente jogando'}
+          </button>
+        </div>
+
+        <HandFan game={game} state={state} />
+
+        <div className="log">
+          {state.log.slice(-4).map((line, i) => (
+            <div className="log__line" key={`${state.log.length}-${i}`}>
+              {line}
+            </div>
           ))}
         </div>
-        <div className="deck">
-          <strong>{opponent.deck.length}</strong>
-          baralho
-        </div>
-      </div>
 
-      <div className="row row--board row--board-foe">
-        {opponent.board.map((minion) => {
-          const ref: TargetRef = { kind: 'minion', uid: minion.uid }
-          const targetable = isTargeted(targets, ref)
-          return (
-            <MinionView
-              key={minion.uid}
-              state={state}
-              minion={minion}
-              def={getDef(minion.defId)}
-              targetable={targetable}
-              onClick={targetable ? () => game.chooseTarget(ref) : undefined}
-            />
-          )
-        })}
-      </div>
-
-      <div className="row barbante">
-        <span className="banner">
-          Turno {state.turn} · {state.active === HUMAN ? 'sua vez' : 'vez do oponente'}
-        </span>
-        <OmenPage omenId={state.activeOmen} />
-      </div>
-
-      <div className="row row--board row--board-you">
-        {you.board.map((minion) => {
-          const ref: TargetRef = { kind: 'minion', uid: minion.uid }
-          const targetable = isTargeted(targets, ref)
-          const ready = game.isPlayerTurn && canAttack(state, minion.uid)
-          const attacking =
-            game.selection.kind === 'attacker' && game.selection.uid === minion.uid
-          return (
-            <MinionView
-              key={minion.uid}
-              state={state}
-              minion={minion}
-              def={getDef(minion.defId)}
-              ready={ready && !attacking}
-              attacking={attacking}
-              targetable={targetable}
-              onClick={
-                targetable
-                  ? () => game.chooseTarget(ref)
-                  : ready
-                    ? () => game.selectAttacker(minion.uid)
-                    : undefined
-              }
-            />
-          )
-        })}
-      </div>
-
-      <div className="side">
-        <HeroPanel
-          player={you}
-          idx={HUMAN}
-          showTitle
-          targetable={isTargeted(targets, { kind: 'hero', player: HUMAN })}
-          onTarget={() => game.chooseTarget({ kind: 'hero', player: HUMAN })}
-          onPower={game.selectHeroPower}
-          powerEnabled={game.isPlayerTurn && !you.hero.powerUsed && you.mana >= 2}
-        />
-        <ManaTrack player={you} />
-        <div className="deck">
-          <strong>{you.deck.length}</strong>
-          baralho
-        </div>
-        <button type="button" className="pass" onClick={game.passTurn} disabled={!game.isPlayerTurn}>
-          {game.isPlayerTurn ? 'Passar a vez' : 'Oponente jogando'}
-        </button>
-      </div>
-
-      <HandFan game={game} state={state} />
-
-      <div className="log">
-        {state.log.slice(-4).map((line, i) => (
-          <div className="log__line" key={`${state.log.length}-${i}`}>
-            {line}
+        {aiming && (
+          <div className="cancel-hint">
+            {optionalGrito
+              ? 'Escolha um alvo · Esc para jogar sem alvo'
+              : 'Escolha um alvo · Esc para cancelar'}
           </div>
-        ))}
+        )}
+        <AimLine selection={game.selection} />
+        <FxLayer items={game.fx} onDone={game.dismissFx} />
       </div>
-
-      {aiming && (
-        <div className="cancel-hint">
-          {optionalGrito
-            ? 'Escolha um alvo · Esc para jogar sem alvo'
-            : 'Escolha um alvo · Esc para cancelar'}
-        </div>
-      )}
-      <AimLine selection={game.selection} />
-      <FxLayer items={game.fx} onDone={game.dismissFx} />
     </div>
   )
 }

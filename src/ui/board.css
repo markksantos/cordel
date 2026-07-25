@@ -1,14 +1,30 @@
 /* The table is an open chapbook: two printed pages either side of a gutter,
    with the Agouro hanging from a barbante strung across the spread. */
 
+/* The board is a fixed-size spread scaled to fit the window, the way a boxed
+   game keeps its layout whatever table it lands on. Reflowing seven minion
+   slots and a card fan into a short window only ever produced overflow. */
+.stage {
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+}
+
+/* Centred by translate, not by grid alignment: the layout box stays 1440px
+   wide whatever the scale, and centring an oversized grid item clamps to the
+   start edge, which pushed the board off screen. */
 .table {
-  position: relative;
-  height: 100%;
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 1440px;
+  height: 860px;
   display: grid;
   /* The hand row carries a 200px card plus the stamps that hang off its
      corners and the fan's vertical spread. */
   grid-template-rows: 104px 1fr 34px 1fr 104px 240px;
   overflow: hidden;
+  transform: translate(-50%, -50%) scale(var(--fit, 1));
 }
 
 /* The centre gutter shadow, where the pages fold. */
@@ -440,10 +456,12 @@
   stroke-width: 2;
 }
 
+/* Top centre is the one band nothing else occupies: the hand, the hero row and
+   the log all sit elsewhere. Absolute, so it scales with the board. */
 .cancel-hint {
-  position: fixed;
+  position: absolute;
   left: 50%;
-  bottom: 190px;
+  top: 112px;
   transform: translateX(-50%);
   z-index: 41;
   background: var(--ink);
@@ -524,33 +542,3 @@
   }
 }
 
-/* --- narrow screens ------------------------------------------------------- */
-
-@media (max-width: 1180px) {
-  .omen {
-    right: 1.5%;
-    width: 140px;
-    padding: 9px;
-  }
-
-  .hero__title {
-    display: none;
-  }
-}
-
-@media (max-width: 900px) {
-  .table {
-    grid-template-rows: 92px 1fr 30px 1fr 92px 190px;
-  }
-
-  /* Shrink the whole fan rather than reflowing the cards. */
-  .row--hand {
-    transform: scale(0.78);
-    transform-origin: bottom center;
-  }
-
-  .log,
-  .deck {
-    display: none;
-  }
-}
